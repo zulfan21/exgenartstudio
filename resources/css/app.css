@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    --color-accent: var(--color-neutral-800);
+    --color-accent-content: var(--color-neutral-800);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-neutral-800);
+    }
+}
+
+@layer base {
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+/* \[:where(&)\]:size-4 {
+    @apply size-4;
+} */
+
+/* Custom background override */
+@layer components {
+    body {
+        background-color: #ffffff !important;
+    }
+
+    [data-flux-main] {
+        background-color: #ffffff !important;
+    }
+
+    main {
+        background-color: #ffffff !important;
+    }
+
+    /* Menu items text and icon color - black instead of gray */
+    [data-flux-sidebar] [data-flux-navlist-item] {
+        color: #000000 !important;
+    }
+
+    [data-flux-sidebar] [data-flux-navlist-item] svg {
+        color: #000000 !important;
+        stroke: #000000 !important;
+        fill: none !important;
+    }
+
+    /* For filled icons if any */
+    [data-flux-sidebar] [data-flux-navlist-item] svg[fill]:not([fill="none"]) {
+        fill: #000000 !important;
+    }
+
+    /* User profile text color - black */
+    [data-flux-sidebar] [data-flux-profile] {
+        color: #000000 !important;
+    }
+
+    [data-flux-sidebar] [data-flux-profile] span {
+        color: #000000 !important;
+    }
+
+    /* Avatar background and text color */
+    [data-flux-sidebar] [data-flux-profile] span[class*="bg-"] {
+        background-color: #000000 !important;
+        color: #000000 !important;
+    }
+
+    /* Active menu item background - black */
+    [data-flux-sidebar] [data-flux-navlist-item][data-current] {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+        /* Ensure text is white on black bg */
+    }
+
+    /* Ensure icon color is white for active item */
+    [data-flux-sidebar] [data-flux-navlist-item][data-current] svg {
+        color: #ffffff !important;
+        stroke: #ffffff !important;
+    }
+
+    /* Menu heading text color - white */
+    [data-flux-sidebar] .flux-group-heading {
+        color: #ffffff !important;
+    }
+}
